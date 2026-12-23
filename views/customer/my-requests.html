@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your purchase requests and rental bookings, and cancel a booking.">
+    <title>My Purchases and Rentals | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Customer)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="cars.html">Browse Cars</a></li>
+            <li><a href="my-requests.html" class="active">My Purchases and Rentals</a></li>
+            <li><a href="repair.html">Repair Service</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>My Purchases and Rentals</h2>
+
+        <section class="box">
+            <h3>My Purchase Requests</h3>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Every purchase request you have sent</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Car</th>
+                            <th>Price</th>
+                            <th>Payment</th>
+                            <th>Request Date</th>
+                            <th>Status</th>
+                            <th>Manager Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchaseTable"></tbody>
+                </table>
+            </div>
+            <p class="note">Pending = waiting for review, Approved = manager accepted, Completed = purchase confirmed.</p>
+        </section>
+
+        <section class="box">
+            <h3>My Rental Bookings</h3>
+            <p id="rentalMessage" class="form-message"></p>
+            <p class="note" id="cancelRule"></p>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Every rental booking you have made</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Car</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Days</th>
+                            <th>Estimated Cost</th>
+                            <th>Status</th>
+                            <th>Final Charge</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rentalTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/customer.js"></script>
+    <script>
+        loadMyRequestsPage();
+    </script>
+</body>
+</html>

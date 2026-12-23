@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add, edit and delete the vehicles that are listed for sale or rent.">
+    <title>Vehicle Listings | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Sales and Rental Manager)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="vehicles.html" class="active">Vehicles</a></li>
+            <li><a href="purchases.html">Purchase Requests</a></li>
+            <li><a href="rentals.html">Rental Requests</a></li>
+            <li><a href="pickup-return.html">Pickup and Return</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Vehicle Listings</h2>
+
+        <section class="box">
+            <h3 id="formTitle">Add New Vehicle</h3>
+            <p id="message" class="form-message"></p>
+
+            <form action="#" method="post" id="vehicleForm" onsubmit="return saveVehicle()">
+                <input type="hidden" id="editId" name="editId" value="">
+                <label for="brand">Brand:</label><br>
+                <input type="text" id="brand" name="brand" required><br><br>
+                <label for="model">Model:</label><br>
+                <input type="text" id="model" name="model" required><br><br>
+                <label for="year">Year:</label><br>
+                <input type="number" id="year" name="year" min="1980" required><br><br>
+                <label for="category">Category:</label><br>
+                <select id="category" name="category" required></select><br><br>
+                <label for="fuel">Fuel:</label><br>
+                <select id="fuel" name="fuel">
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Octane">Octane</option>
+                    <option value="CNG">CNG</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Electric">Electric</option>
+                </select><br><br>
+                <label>Transmission:</label><br>
+                <input type="radio" id="automatic" name="transmission" value="Automatic" checked>
+                <label for="automatic">Automatic</label>
+                <input type="radio" id="manual" name="transmission" value="Manual">
+                <label for="manual">Manual</label><br><br>
+                <label for="seats">Seats:</label><br>
+                <input type="number" id="seats" name="seats" min="2" max="15" required><br><br>
+                <label for="color">Color:</label><br>
+                <input type="text" id="color" name="color" required><br><br>
+                <label for="mileage">Mileage (km):</label><br>
+                <input type="number" id="mileage" name="mileage" min="0" required><br><br>
+                <label for="price">Sale Price (Tk):</label><br>
+                <input type="number" id="price" name="price" min="0" required><br><br>
+                <label for="rentRate">Rent per Day (Tk):</label><br>
+                <input type="number" id="rentRate" name="rentRate" min="0" required><br><br>
+                <label>Available For:</label><br>
+                <input type="checkbox" id="forSale" name="availableFor" value="Sale" checked>
+                <label for="forSale">Sale</label>
+                <input type="checkbox" id="forRent" name="availableFor" value="Rent" checked>
+                <label for="forRent">Rent</label><br><br>
+                <label for="status">Status:</label><br>
+                <select id="status" name="status">
+                    <option value="Available">Available</option>
+                    <option value="Rented">Rented</option>
+                    <option value="Sold">Sold</option>
+                    <option value="Unavailable">Unavailable (maintenance)</option>
+                </select><br><br>
+                <label for="imagePath">Picture File Path:</label><br>
+                <input type="text" id="imagePath" name="imagePath" placeholder="images/cars/toyota-corolla.jpg"><br>
+                <span class="note">Put the picture inside the images/cars folder and write its path here.</span><br><br>
+                <label for="description">Description:</label><br>
+                <textarea id="description" name="description" rows="3" cols="30"></textarea><br><br>
+                <input type="submit" id="saveButton" value="Add Vehicle">
+                <button type="button" onclick="resetVehicleForm()">Clear Form</button>
+            </form>
+        </section>
+
+        <section class="box">
+            <h3>All Vehicles</h3>
+
+            <form action="#" method="get" onsubmit="return false">
+                <label for="search">Search:</label><br>
+                <input type="text" id="search" name="search" placeholder="brand or model" onkeyup="showVehicles()"><br><br>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Every vehicle in the system</caption>
+                    <thead>
+                        <tr>
+                            <th>Picture</th>
+                            <th>ID</th>
+                            <th>Vehicle</th>
+                            <th>Category</th>
+                            <th>Sale Price</th>
+                            <th>Rent / Day</th>
+                            <th>For</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehicleTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/manager.js"></script>
+    <script>
+        loadVehiclesPage();
+    </script>
+</body>
+</html>

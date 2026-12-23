@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Full details of a car, with the purchase request and rental booking forms.">
+    <title>Car Details | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Customer)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="cars.html" class="active">Browse Cars</a></li>
+            <li><a href="my-requests.html">My Purchases and Rentals</a></li>
+            <li><a href="repair.html">Repair Service</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2 id="carTitle">Car Details</h2>
+
+        <div class="detail-row">
+            <div id="carImage"></div>
+            <div class="table-wrapper">
+                <table class="info-table">
+                    <caption>Specification of this car</caption>
+                    <tbody id="specTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <section class="box" id="purchaseBox">
+            <h3>Purchase Request</h3>
+            <p id="purchaseMessage" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return submitPurchase()">
+                <label for="payment">Payment Method:</label><br>
+                <select id="payment" name="payment" required>
+                    <option value="">-- Select Payment Method --</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Bank Loan">Bank Loan</option>
+                    <option value="Installment">Installment</option>
+                </select><br><br>
+                <label for="purchaseNote">Note for the Manager:</label><br>
+                <textarea id="purchaseNote" name="purchaseNote" rows="3" cols="30"></textarea><br><br>
+                <input type="submit" value="Send Purchase Request">
+            </form>
+        </section>
+
+        <section class="box" id="rentalBox">
+            <h3>Book for Rent</h3>
+            <p id="rentalMessage" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return submitRental()">
+                <label for="startDate">Start Date:</label><br>
+                <input type="date" id="startDate" name="startDate" onchange="showRentalCost()" required><br><br>
+                <label for="endDate">End Date:</label><br>
+                <input type="date" id="endDate" name="endDate" onchange="showRentalCost()" required><br><br>
+                <p><b>Estimated Cost:</b> <span id="rentalCost">Select dates</span></p>
+                <span class="note" id="rentalRules"></span><br><br>
+                <input type="submit" value="Book Rental">
+            </form>
+
+            <h4>Already booked dates for this car</h4>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Confirmed bookings of this car</caption>
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookedTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/customer.js"></script>
+    <script>
+        loadCarDetails();
+    </script>
+</body>
+</html>

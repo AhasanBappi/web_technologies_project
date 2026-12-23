@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Record vehicle pickup and return and calculate the rental charge.">
+    <title>Pickup and Return | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Sales and Rental Manager)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="vehicles.html">Vehicles</a></li>
+            <li><a href="purchases.html">Purchase Requests</a></li>
+            <li><a href="rentals.html">Rental Requests</a></li>
+            <li><a href="pickup-return.html" class="active">Pickup and Return</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Vehicle Pickup and Return</h2>
+        <p id="message" class="form-message"></p>
+
+        <section class="box">
+            <h3>Ready for Pickup (Approved Bookings)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Approved bookings waiting for the customer</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Car</th>
+                            <th>Customer</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Pickup Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pickupTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Record Return (Cars on Rent)</h3>
+            <p class="note" id="lateRule"></p>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Cars that are out with a customer</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Car</th>
+                            <th>Customer</th>
+                            <th>Picked Up</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="returnTable"></tbody>
+                </table>
+            </div>
+
+            <div id="chargeBox" class="hidden">
+                <h4>Rental Charge</h4>
+                <div class="table-wrapper">
+                    <table class="info-table">
+                        <caption>Charge for this rental</caption>
+                        <tbody id="chargeTable"></tbody>
+                    </table>
+                </div>
+                <p>
+                    <button type="button" class="btn-green" onclick="confirmReturn()">Confirm Return</button>
+                    <button type="button" onclick="cancelReturn()">Cancel</button>
+                </p>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Returned Vehicles</h3>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Rentals that are finished</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Car</th>
+                            <th>Customer</th>
+                            <th>Picked Up</th>
+                            <th>Returned</th>
+                            <th>Late Days</th>
+                            <th>Late Fee</th>
+                            <th>Total Charge</th>
+                        </tr>
+                    </thead>
+                    <tbody id="returnedTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/manager.js"></script>
+    <script>
+        loadPickupReturnPage();
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search cars for sale or rent by brand, model, category and price.">
+    <title>Browse Cars | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Customer)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="cars.html" class="active">Browse Cars</a></li>
+            <li><a href="my-requests.html">My Purchases and Rentals</a></li>
+            <li><a href="repair.html">Repair Service</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Browse Cars</h2>
+
+        <section class="box">
+            <h3>Filter Cars</h3>
+
+            <form action="#" method="get" onsubmit="return false">
+                <label for="brand">Brand:</label><br>
+                <select id="brand" name="brand" onchange="showCars()">
+                    <option value="all">All Brands</option>
+                </select><br><br>
+                <label for="model">Model:</label><br>
+                <input type="text" id="model" name="model" placeholder="e.g. Corolla" onkeyup="showCars()"><br><br>
+                <label for="category">Category:</label><br>
+                <select id="category" name="category" onchange="showCars()">
+                    <option value="all">All Categories</option>
+                </select><br><br>
+                <label for="minPrice">Minimum Sale Price (Tk):</label><br>
+                <input type="number" id="minPrice" name="minPrice" min="0" placeholder="Min" onkeyup="showCars()" onchange="showCars()"><br><br>
+                <label for="maxPrice">Maximum Sale Price (Tk):</label><br>
+                <input type="number" id="maxPrice" name="maxPrice" min="0" placeholder="Max" onkeyup="showCars()" onchange="showCars()"><br><br>
+                <label for="availability">Available For:</label><br>
+                <select id="availability" name="availability" onchange="showCars()">
+                    <option value="all">Sale or Rent</option>
+                    <option value="sale">Sale</option>
+                    <option value="rent">Rent</option>
+                </select><br><br>
+                <button type="button" onclick="clearFilters()">Clear Filters</button>
+            </form>
+        </section>
+
+        <p id="resultCount"></p>
+        <div class="car-list" id="carList"></div>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/customer.js"></script>
+    <script>
+        loadCarsPage();
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Approve or reject rental bookings after checking the dates.">
+    <title>Rental Requests | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Sales and Rental Manager)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="vehicles.html">Vehicles</a></li>
+            <li><a href="purchases.html">Purchase Requests</a></li>
+            <li><a href="rentals.html" class="active">Rental Requests</a></li>
+            <li><a href="pickup-return.html">Pickup and Return</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Rental Requests</h2>
+
+        <section class="box">
+            <p id="message" class="form-message"></p>
+            <p class="note">Before approving, the system checks that the dates do not overlap another confirmed booking of the same car.</p>
+
+            <form action="#" method="get" onsubmit="return false">
+                <label for="statusFilter">Show:</label><br>
+                <select id="statusFilter" name="statusFilter" onchange="showRentals()">
+                    <option value="all">All</option>
+                    <option value="Pending" selected>Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Picked Up">Picked Up</option>
+                    <option value="Returned">Returned</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select><br><br>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Rental bookings from all customers</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Car</th>
+                            <th>Customer</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Days</th>
+                            <th>Estimated Cost</th>
+                            <th>Date Check</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rentalTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/manager.js"></script>
+    <script>
+        loadRentalsPage();
+    </script>
+</body>
+</html>
