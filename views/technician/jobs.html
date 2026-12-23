@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="All repair jobs of the technician, with a status filter.">
+    <title>Repair Jobs | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Repair Technician)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="requests.html">Repair Requests</a></li>
+            <li><a href="jobs.html" class="active">Repair Jobs</a></li>
+            <li><a href="slots.html">Appointment Slots</a></li>
+            <li><a href="history.html">Service History</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Repair Jobs</h2>
+
+        <section class="box">
+            <form action="#" method="get" onsubmit="return false">
+                <label for="statusFilter">Show:</label><br>
+                <select id="statusFilter" name="statusFilter" onchange="showJobs()">
+                    <option value="all">All Jobs</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Received">Received</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Rejected">Rejected</option>
+                </select><br><br>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Repair jobs of all customers</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Appointment</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Service</th>
+                            <th>Estimate</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/technician.js"></script>
+    <script>
+        loadJobsPage();
+    </script>
+</body>
+</html>

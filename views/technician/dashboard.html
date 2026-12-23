@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="New repair requests, scheduled jobs and upcoming appointments.">
+    <title>Technician Dashboard | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Repair Technician)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="requests.html">Repair Requests</a></li>
+            <li><a href="jobs.html">Repair Jobs</a></li>
+            <li><a href="slots.html">Appointment Slots</a></li>
+            <li><a href="history.html">Service History</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2>Repair Technician Dashboard</h2>
+
+        <div class="stat-row">
+            <div class="stat"><h3 id="newRequests">0</h3><p>New Requests</p></div>
+            <div class="stat"><h3 id="scheduledJobs">0</h3><p>Scheduled</p></div>
+            <div class="stat"><h3 id="activeJobs">0</h3><p>Received / In Progress</p></div>
+            <div class="stat"><h3 id="completedJobs">0</h3><p>Completed</p></div>
+            <div class="stat"><h3 id="freeSlots">0</h3><p>Free Slots</p></div>
+        </div>
+
+        <section class="box">
+            <h3>Upcoming Appointments</h3>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Jobs that are booked into an appointment slot</caption>
+                    <thead>
+                        <tr>
+                            <th>Job ID</th>
+                            <th>Appointment</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="upcomingTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/technician.js"></script>
+    <script>
+        loadTechnicianDashboard();
+    </script>
+</body>
+</html>
