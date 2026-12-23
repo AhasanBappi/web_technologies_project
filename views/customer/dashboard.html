@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your purchase requests, rental bookings and repair requests at a glance.">
+    <title>Customer Dashboard | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Customer)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="cars.html">Browse Cars</a></li>
+            <li><a href="my-requests.html">My Purchases and Rentals</a></li>
+            <li><a href="repair.html">Repair Service</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2>Customer Dashboard</h2>
+
+        <div class="stat-row">
+            <div class="stat"><h3 id="availableCars">0</h3><p>Cars Available</p></div>
+            <div class="stat"><h3 id="myPurchases">0</h3><p>My Purchase Requests</p></div>
+            <div class="stat"><h3 id="myRentals">0</h3><p>My Rental Bookings</p></div>
+            <div class="stat"><h3 id="myRepairs">0</h3><p>My Repair Requests</p></div>
+        </div>
+
+        <section class="box">
+            <h3>What would you like to do?</h3>
+            <a href="cars.html" class="btn">Browse Cars</a>
+            <a href="my-requests.html" class="btn">Track My Requests</a>
+            <a href="repair.html" class="btn">Book a Repair</a>
+        </section>
+
+        <section class="box">
+            <h3>Latest Updates</h3>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Your newest purchases, rentals and repairs</caption>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>ID</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="updatesTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/customer.js"></script>
+    <script>
+        loadCustomerDashboard();
+    </script>
+</body>
+</html>
