@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add and delete the appointment slots customers can be booked into.">
+    <title>Appointment Slots | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Repair Technician)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="requests.html">Repair Requests</a></li>
+            <li><a href="jobs.html">Repair Jobs</a></li>
+            <li><a href="slots.html" class="active">Appointment Slots</a></li>
+            <li><a href="history.html">Service History</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Appointment Slots</h2>
+
+        <section class="box">
+            <h3>Add a Slot</h3>
+            <p id="message" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return addSlot()">
+                <label for="slotDate">Date:</label><br>
+                <input type="date" id="slotDate" name="slotDate" required><br><br>
+                <label for="slotTime">Time:</label><br>
+                <select id="slotTime" name="slotTime" required>
+                    <option value="">-- Select Time --</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                </select><br><br>
+                <input type="submit" value="Add Slot">
+            </form>
+        </section>
+
+        <section class="box">
+            <h3>All Slots</h3>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Every appointment slot</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Booked</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="slotTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/technician.js"></script>
+    <script>
+        loadSlotsPage();
+    </script>
+</body>
+</html>

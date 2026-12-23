@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accept or reject new repair requests and give each one an appointment slot.">
+    <title>Repair Requests | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Repair Technician)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="requests.html" class="active">Repair Requests</a></li>
+            <li><a href="jobs.html">Repair Jobs</a></li>
+            <li><a href="slots.html">Appointment Slots</a></li>
+            <li><a href="history.html">Service History</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>New Repair Requests</h2>
+
+        <section class="box">
+            <p id="message" class="form-message"></p>
+            <p class="note">Choose a free slot and press Accept to schedule the job. Add slots on the <a href="slots.html">Appointment Slots</a> page.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Requests that are waiting for the technician</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Service</th>
+                            <th>Problem</th>
+                            <th>Preferred Date</th>
+                            <th>Slot</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/technician.js"></script>
+    <script>
+        loadRequestsPage();
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diagnosis, parts, labor estimate and progress updates for one repair job.">
+    <title>Repair Job | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Repair Technician)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="requests.html">Repair Requests</a></li>
+            <li><a href="jobs.html" class="active">Repair Jobs</a></li>
+            <li><a href="slots.html">Appointment Slots</a></li>
+            <li><a href="history.html">Service History</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2 id="jobTitle">Repair Job</h2>
+
+        <div id="jobArea">
+            <section class="box">
+                <h3>Job Information</h3>
+                <div class="table-wrapper">
+                    <table class="info-table">
+                        <caption>Customer, vehicle and problem</caption>
+                        <tbody id="jobInfo"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="box">
+                <h3>Diagnosis and Estimate</h3>
+                <p id="estimateMessage" class="form-message"></p>
+
+                <form action="#" method="post" onsubmit="return false">
+                    <label for="diagnosis">Diagnosis:</label><br>
+                    <textarea id="diagnosis" name="diagnosis" rows="4" cols="30"></textarea><br><br>
+                    <h4>Parts</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <caption>Parts used in this repair</caption>
+                            <thead>
+                                <tr>
+                                    <th>Part Name</th>
+                                    <th>Cost</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="partsTable"></tbody>
+                        </table>
+                    </div>
+                    <label for="partName">Part Name:</label><br>
+                    <input type="text" id="partName" name="partName"><br><br>
+                    <label for="partCost">Part Cost (Tk):</label><br>
+                    <input type="number" id="partCost" name="partCost" min="0"><br><br>
+                    <button type="button" onclick="addPart()">Add Part</button><br><br>
+                    <label for="labor">Labor Charge (Tk):</label><br>
+                    <input type="number" id="labor" name="labor" min="0" value="0" onkeyup="showTotal()" onchange="showTotal()"><br><br>
+                    <p><b>Total Estimate:</b> <span id="totalEstimate">Tk 0</span></p>
+                    <button type="button" class="btn-green" onclick="saveEstimate()">Save Diagnosis and Estimate</button>
+                </form>
+            </section>
+
+            <section class="box">
+                <h3>Update Repair Progress</h3>
+                <p id="progressMessage" class="form-message"></p>
+                <p><b>Current Status:</b> <span id="currentStatus"></span></p>
+
+                <form action="#" method="post" onsubmit="return false">
+                    <label for="newStatus">New Status:</label><br>
+                    <select id="newStatus" name="newStatus" onchange="toggleRecommendation()"></select><br><br>
+                    <label for="progressNote">Note for Customer:</label><br>
+                    <textarea id="progressNote" name="progressNote" rows="3" cols="30"></textarea><br><br>
+                    <div id="recommendationArea" class="hidden">
+                        <label for="recommendation">Maintenance Recommendation (saved to service history):</label><br>
+                        <textarea id="recommendation" name="recommendation" rows="3" cols="30"></textarea><br><br>
+                    </div>
+                    <button type="button" onclick="updateProgress()">Update Status</button>
+                </form>
+
+                <h4>Notes History</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <caption>Notes already sent to the customer</caption>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notesTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/technician.js"></script>
+    <script>
+        loadJobPage();
+    </script>
+</body>
+</html>
