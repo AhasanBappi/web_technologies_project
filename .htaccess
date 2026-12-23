@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteRule ^(config|helpers|models|controllers|views|database|\.git)(/|$) - [F,L]
+RewriteRule \.(sql|md)$ - [F,L]
+RewriteRule ^([a-z-]+)\.html$ index.php?page=$1 [L,QSA]
+RewriteRule ^(admin|customer|manager|technician)/([a-z-]+)\.html$ index.php?page=$1/$2 [L,QSA]

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a customer account for the Automobile Management System.">
+    <title>Registration Form | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Create a customer account</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="active">Register</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Registration Form</h2>
+
+        <form action="#" method="post" onsubmit="return registerUser()">
+            <label for="fullname">Full Name:</label><br>
+            <input type="text" id="fullname" name="fullname" minlength="3" required><br><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required><br><br>
+            <label for="phone">Phone Number:</label><br>
+            <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" maxlength="11" title="11 digits, starting with 01" required><br><br>
+            <label>Gender:</label><br>
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label><br><br>
+            <label for="dob">Date of Birth:</label><br>
+            <input type="date" id="dob" name="dob"><br><br>
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address" rows="4" cols="30" placeholder="House, road, area, city"></textarea><br><br>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" minlength="6" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{6,}" title="At least 6 characters with a capital letter, a small letter, a number and a special character" required><br>
+            <span class="note">At least 6 characters with a capital letter, a small letter, a number and a special character.</span><br><br>
+            <label for="confirmPassword">Confirm Password:</label><br>
+            <input type="password" id="confirmPassword" name="confirmPassword" required><br><br>
+            <input type="checkbox" id="terms" name="terms" value="agreed" required>
+            <label for="terms">I agree to the Terms and Conditions</label><br><br>
+            <p id="error" class="form-message error"></p>
+            <input type="submit" value="Register">
+            <input type="reset" value="Reset">
+        </form>
+
+        <p class="note form-note">Staff accounts are added by the Administrator. Already have an account? <a href="login.html">Login here</a></p>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>
