@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add staff accounts and change the role or status of any account.">
+    <title>Manage Users | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Administrator)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="users.html" class="active">Users</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="activity.html">Activity Log</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Manage Users</h2>
+
+        <section class="box">
+            <h3>Add Staff Account</h3>
+            <p id="message" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return addStaff()">
+                <label for="fullname">Full Name:</label><br>
+                <input type="text" id="fullname" name="fullname" minlength="3" required><br><br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required><br><br>
+                <label for="phone">Phone Number:</label><br>
+                <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" maxlength="11" title="11 digits, starting with 01" required><br><br>
+                <label for="role">Role:</label><br>
+                <select id="role" name="role" required>
+                    <option value="">-- Select Role --</option>
+                    <option value="manager">Sales and Rental Manager</option>
+                    <option value="technician">Repair Technician</option>
+                    <option value="admin">Administrator</option>
+                </select><br><br>
+                <label for="password">Demo Password:</label><br>
+                <input type="password" id="password" name="password" minlength="6" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{6,}" title="At least 6 characters with a capital letter, a small letter, a number and a special character" required><br><br>
+                <input type="submit" value="Add Staff">
+                <input type="reset" value="Reset">
+            </form>
+        </section>
+
+        <section class="box">
+            <h3>All Accounts</h3>
+
+            <form action="#" method="get" onsubmit="return false">
+                <label for="roleFilter">Show:</label><br>
+                <select id="roleFilter" name="roleFilter" onchange="showUsers()">
+                    <option value="all">All</option>
+                    <option value="admin">Administrator</option>
+                    <option value="customer">Customer</option>
+                    <option value="technician">Repair Technician</option>
+                    <option value="manager">Sales and Rental Manager</option>
+                </select><br><br>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Every account in the system</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        loadUsersPage();
+    </script>
+</body>
+</html>

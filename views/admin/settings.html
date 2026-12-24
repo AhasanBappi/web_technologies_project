@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage vehicle categories, repair service types and rental rules.">
+    <title>System Settings | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Administrator)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="users.html">Users</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="activity.html">Activity Log</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>System Settings</h2>
+
+        <section class="box">
+            <h3>Vehicle Categories</h3>
+            <p id="categoryMessage" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return addCategory()">
+                <label for="category">New Category:</label><br>
+                <input type="text" id="category" name="category" required><br><br>
+                <input type="submit" value="Add">
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Categories used when a vehicle is listed</caption>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Repair Service Types</h3>
+            <p id="serviceMessage" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return addServiceType()">
+                <label for="serviceType">New Service Type:</label><br>
+                <input type="text" id="serviceType" name="serviceType" required><br><br>
+                <input type="submit" value="Add">
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Services a customer can book</caption>
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="serviceTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Rental Rules</h3>
+            <p id="rulesMessage" class="form-message"></p>
+
+            <form action="#" method="post" onsubmit="return saveRules()">
+                <label for="cancelBeforeDays">Customer can cancel a booking at least this many days before the start date:</label><br>
+                <input type="number" id="cancelBeforeDays" name="cancelBeforeDays" min="0" required><br><br>
+                <label for="lateFeePerDay">Late return fee per day (Tk), added to the daily rate:</label><br>
+                <input type="number" id="lateFeePerDay" name="lateFeePerDay" min="0" required><br><br>
+                <label for="maxRentalDays">Maximum rental days in one booking:</label><br>
+                <input type="number" id="maxRentalDays" name="maxRentalDays" min="1" required><br><br>
+                <input type="submit" value="Save Rules">
+            </form>
+        </section>
+
+        <section class="box">
+            <h3>Reset Demo Data</h3>
+            <p>Deletes all records in the database and loads the starting demo data again.</p>
+            <button type="button" class="btn-red" onclick="resetDemoData()">Reset Demo Data</button>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        loadSettingsPage();
+    </script>
+</body>
+</html>

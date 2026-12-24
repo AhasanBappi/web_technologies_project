@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sales, rental, repair and user reports.">
+    <title>Summary Reports | Automobile Management System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Automobile Management System</h1>
+        <p>Logged in as: <span id="userName"></span> (Administrator)</p>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="users.html">Users</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="reports.html" class="active">Reports</a></li>
+            <li><a href="activity.html">Activity Log</a></li>
+            <li><a href="../profile.html">Profile</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <button type="button" class="btn-grey back-button" onclick="history.back()">Back</button>
+        <h2>Summary Reports</h2>
+
+        <section class="box">
+            <h3>Sales Report</h3>
+            <div class="table-wrapper">
+                <table class="info-table">
+                    <caption>Purchase requests and sales amount</caption>
+                    <tbody id="salesReport"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Rental Report</h3>
+            <div class="table-wrapper">
+                <table class="info-table">
+                    <caption>Rental bookings and income</caption>
+                    <tbody id="rentalReport"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Repair Report</h3>
+            <div class="table-wrapper">
+                <table class="info-table">
+                    <caption>Repair jobs and completed amount</caption>
+                    <tbody id="repairReport"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="box">
+            <h3>Users Report</h3>
+            <div class="table-wrapper">
+                <table class="info-table">
+                    <caption>Accounts by role</caption>
+                    <tbody id="userReport"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        loadReportsPage();
+    </script>
+</body>
+</html>
